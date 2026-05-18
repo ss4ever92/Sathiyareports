@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sathiya Narayanan · Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE6D6;
+  --cream-mid: #E8E0CC;
+  --ink: #1C1A16;
+  --ink-mid: #3D3A32;
+  --ink-light: #6B6558;
+  --ink-ghost: #9B9487;
+  --teal: #1D7A6B;
+  --teal-light: #D4EDE8;
+  --teal-mid: #4FA394;
+  --amber: #B5631A;
+  --amber-light: #F5E6D4;
+  --amber-mid: #D4894A;
+  --blue: #2B5EA7;
+  --blue-light: #D8E6F5;
+  --purple: #5B3FA0;
+  --purple-light: #EAE4F5;
+  --coral: #C04A2E;
+  --coral-light: #F5E0DA;
+  --border: rgba(28,26,22,0.12);
+  --border-strong: rgba(28,26,22,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  position: relative;
+}
+
+/* Subtle dot grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(28,26,22,0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top stripe accent */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--amber), var(--blue));
+  z-index: 100;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 4rem 0 3rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 3rem;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 1rem;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--cream);
+  flex-shrink: 0;
+  border: 2px solid var(--teal-mid);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.hero-role {
+  font-size: 13px;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+.hero-bio {
+  font-size: 14.5px;
+  color: var(--ink-mid);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+  max-width: 740px;
+  border-left: 3px solid var(--teal);
+  padding-left: 1.25rem;
+}
+
+.hero-bio em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05em;
+  color: var(--ink);
+}
+
+/* ─── CAREER TIMELINE ─── */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.tl-node {
+  padding: 1rem 1.1rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.tl-node:last-child { border-right: none; }
+
+.tl-bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+}
+
+.tl-years {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--ink-ghost);
+  margin-bottom: 4px;
+}
+
+.tl-company {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.tl-role {
+  font-size: 11px;
+  color: var(--ink-light);
+  line-height: 1.5;
+}
+
+/* ─── SKILLS ROW ─── */
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2rem;
+}
+
+.chip {
+  font-size: 11px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-weight: 400;
+  border: 1px solid;
+}
+.chip-teal   { background: var(--teal-light);   color: var(--teal);   border-color: rgba(29,122,107,0.25); }
+.chip-amber  { background: var(--amber-light);  color: var(--amber);  border-color: rgba(181,99,26,0.25); }
+.chip-blue   { background: var(--blue-light);   color: var(--blue);   border-color: rgba(43,94,167,0.25); }
+.chip-purple { background: var(--purple-light); color: var(--purple); border-color: rgba(91,63,160,0.25); }
+.chip-coral  { background: var(--coral-light);  color: var(--coral);  border-color: rgba(192,74,46,0.25); }
+.chip-ink    { background: var(--cream-mid);    color: var(--ink-mid);border-color: var(--border-strong); }
+
+/* ─── PHILOSOPHY ─── */
+.philosophy {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 0;
+}
+
+.phil-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 1rem;
+}
+
+.phil-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.phil-item { padding-right: 1.25rem; border-right: 1px solid var(--border); }
+.phil-item:last-child { border-right: none; padding-right: 0; }
+
+.phil-head {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.phil-text {
+  font-size: 11.5px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* ─── TOC ─── */
+.toc-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 1rem;
+  margin-top: 3rem;
+}
+
+.toc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 3.5rem;
+}
+
+.toc-card {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+
+.toc-card:hover {
+  background: white;
+  border-color: var(--border-strong);
+}
+
+.toc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--ink-ghost);
+  margin-bottom: 4px;
+}
+
+.toc-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toc-sub { font-size: 10px; color: var(--ink-ghost); }
+
+/* ─── SECTIONS ─── */
+.section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 0.4rem;
+}
+
+.section-desc {
+  font-size: 12.5px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+.method-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--cream-dark);
+  color: var(--ink-light);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+/* ─── SUMMARY CARD ─── */
+.summary-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.summary-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 0.85rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: var(--cream);
+  border-radius: 7px;
+  padding: 0.85rem 1rem;
+}
+
+.metric-label {
+  font-size: 10.5px;
+  color: var(--ink-light);
+  margin-bottom: 3px;
+}
+
+.metric-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.metric-sub {
+  font-size: 10px;
+  color: var(--ink-ghost);
+  margin-top: 2px;
+}
+
+.up { color: var(--teal); font-size: 13px; }
+
+/* ─── EXPAND ─── */
+.expand-btn {
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 11px;
+  color: var(--ink-light);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0.75rem;
+  transition: background 0.15s;
+}
+.expand-btn:hover { background: var(--cream-dark); }
+
+.expand-content { display: none; margin-top: 1.25rem; }
+.expand-content.open { display: block; }
+
+/* ─── CHARTS ─── */
+.chart-wrap {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.chart-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-light);
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.chart-container { position: relative; height: 220px; }
+
+/* ─── INSIGHT BOXES ─── */
+.ibox {
+  border-left: 3px solid;
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+.ibox-teal   { border-color: var(--teal);   background: var(--teal-light); }
+.ibox-blue   { border-color: var(--blue);   background: var(--blue-light); }
+.ibox-amber  { border-color: var(--amber);  background: var(--amber-light); }
+.ibox-purple { border-color: var(--purple); background: var(--purple-light); }
+.ibox-coral  { border-color: var(--coral);  background: var(--coral-light); }
+
+.ibox-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  opacity: 0.7;
+}
+.ibox-name {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.ibox-text { font-size: 12px; line-height: 1.65; }
+.ibox-so   { font-size: 12px; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(0,0,0,0.1); font-weight: 500; }
+
+/* ─── BARS ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bar-label { font-size: 11px; color: var(--ink-light); width: 120px; flex-shrink: 0; text-align: right; }
+.bar-track { flex: 1; height: 7px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 4px; }
+.bf-teal   { background: var(--teal); }
+.bf-blue   { background: var(--blue); }
+.bf-amber  { background: var(--amber); }
+.bf-purple { background: var(--purple); }
+.bf-coral  { background: var(--coral); }
+.bf-ink    { background: var(--ink-mid); }
+.bar-val   { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-ghost); width: 30px; }
+
+/* ─── TABLES ─── */
+.table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  text-align: left; padding: 7px 10px;
+  font-weight: 500; font-size: 9px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--cream-dark);
+  font-family: 'DM Mono', monospace;
+}
+td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--ink-mid); }
+tr:last-child td { border-bottom: none; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: 'DM Mono', monospace;
+}
+.pill-green  { background: var(--teal-light);   color: var(--teal); }
+.pill-amber  { background: var(--amber-light);  color: var(--amber); }
+.pill-red    { background: var(--coral-light);  color: var(--coral); }
+.pill-blue   { background: var(--blue-light);   color: var(--blue); }
+.pill-purple { background: var(--purple-light); color: var(--purple); }
+
+/* ─── SAMVAAD ─── */
+.samvaad-header {
+  background: var(--purple-light);
+  border: 1px solid rgba(91,63,160,0.2);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.samvaad-badge {
+  background: var(--purple);
+  color: var(--purple-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.samvaad-title { font-size: 13px; font-weight: 500; color: var(--purple); margin-bottom: 3px; }
+.samvaad-sub   { font-size: 11px; color: var(--purple); opacity: 0.8; line-height: 1.55; }
+
+.obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.obs-card {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.07);
+}
+.obs-head { font-size: 11px; font-weight: 500; margin-bottom: 3px; }
+.obs-body { font-size: 11px; line-height: 1.55; }
+
+/* ─── NEWSLETTER ─── */
+.nl-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.75rem;
+}
+
+.nl-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-ghost);
+  margin-bottom: 0.6rem;
+}
+
+.nl-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 0.85rem;
+}
+
+.nl-body { font-size: 13.5px; color: var(--ink-mid); line-height: 1.8; }
+.nl-divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
+
+.nl-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink-light);
+  padding: 0.5rem 0;
+}
+
+.nl-stat-row { display: flex; gap: 2.5rem; margin-top: 1.25rem; }
+.nl-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.nl-stat-lab {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--ink-ghost);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-light); }
+.legend-dot  { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero         { animation: fadeUp 0.6s ease both; }
+.toc          { animation: fadeUp 0.6s 0.15s ease both; }
+.section      { animation: fadeUp 0.5s ease both; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 680px) {
+  .two-col, .timeline, .toc, .phil-grid { grid-template-columns: 1fr; }
+  .toc { grid-template-columns: 1fr 1fr; }
+  .hero-name { font-size: 2.3rem; }
+  .hero-top  { flex-direction: column; gap: 1rem; }
+  .tl-node   { border-right: none; border-bottom: 1px solid var(--border); }
+  .tl-node:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-eyebrow">Research portfolio · 2018–present</div>
+  <div class="hero-top">
+    <div class="avatar">SN</div>
+    <div>
+      <div class="hero-name">Sathiya Narayanan</div>
+      <div class="hero-role">Lead, Consumer Insights · MBA · 8 years across syndicated research, FMCG, consulting, and consumer tech</div>
+    </div>
+  </div>
+
+  <div class="hero-bio">
+    I am a researcher who believes that <em>data is only as useful as the decision it moves.</em> My work sits at the intersection of rigorous methodology and commercial storytelling, designing studies that hold up under scrutiny, then translating them into outputs that actually change what a product team does on Monday morning.
+    <br><br>
+    Across eight years and four organisations, I have run brand trackers, concept tests, focus group discussions, prototype evaluations, competitive intelligence programmes, and market sizing studies. My methods span qualitative and quantitative, primary and secondary, in-lab and in-the-wild. I also actively use LLMs and AI tools to accelerate synthesis, automate qualitative coding, and scale insight generation, cutting analysis turnaround by up to 40%. What stays constant is the habit of embedding a point of view in the analysis itself, not announcing it in a callout box.
+    <br><br>
+    At Glance I lead Consumer Insights on the GFBI team, running quarterly brand tracking programmes (n=1,500/wave), concept validation studies, in-app VoC surveys, and a multi-agent competitive intelligence pipeline. At Deloitte I led flagship primary research for the TMT Centre including Digital Media Trends and the Connected Consumer Survey across global markets. At General Mills I designed and delivered global quantitative research across the US, Canada, China, Hong Kong, and the UK, using MaxDiff, Price Sensitivity Meter, and Concept and Pack Tests. At Kantar I managed end-to-end brand health tracking for FMCG clients and led communication testing using LINK methodology with neuroscience techniques including facial coding and eye tracking.
+  </div>
+
+  <!-- Career timeline -->
+  <div class="timeline">
+    <div class="tl-node">
+      <div class="tl-bar" style="background: var(--blue);"></div>
+      <div class="tl-years">May 2018 – Nov 2020</div>
+      <div class="tl-company">Kantar</div>
+      <div class="tl-role">Brand health tracking for FMCG clients, communication testing (LINK), neuroscience techniques, nationwide cigarette brand tracker across 24 cities</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-bar" style="background: var(--teal);"></div>
+      <div class="tl-years">Dec 2020 – Jun 2023</div>
+      <div class="tl-company">General Mills</div>
+      <div class="tl-role">Global quantitative research across US, Canada, China, Hong Kong, UK. MaxDiff, Price Sensitivity Meter, Concept and Pack Tests, Brand Equity studies</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-bar" style="background: var(--amber);"></div>
+      <div class="tl-years">Jun 2023 – Sep 2024</div>
+      <div class="tl-company">Deloitte TMT</div>
+      <div class="tl-role">Led Digital Media Trends and Connected Consumer Survey. Primary research for global TMT clients, executive decks, strategic predictions and AI-assisted desk research</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-bar" style="background: var(--purple);"></div>
+      <div class="tl-years">Oct 2024 – present</div>
+      <div class="tl-company">Glance · InMobi</div>
+      <div class="tl-role">Lead, Consumer Insights. Brand tracking, CX monitoring, concept validation, VoC, competitive intelligence, multi-vendor management</div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="skills-row">
+    <span class="chip chip-teal">Brand tracking</span>
+    <span class="chip chip-teal">Wave-on-wave analysis</span>
+    <span class="chip chip-blue">Concept testing</span>
+    <span class="chip chip-blue">MaxDiff · PSM · Pack tests</span>
+    <span class="chip chip-purple">FGD moderation</span>
+    <span class="chip chip-purple">Prototype user testing</span>
+    <span class="chip chip-amber">Market sizing · TAM</span>
+    <span class="chip chip-amber">Competitive intelligence</span>
+    <span class="chip chip-coral">Cultural &amp; linguistic research</span>
+    <span class="chip chip-coral">Mixed methods</span>
+    <span class="chip chip-teal">AI-augmented research · LLM workflows</span>
+    <span class="chip chip-ink">Vendor management · MSA/SOW</span>
+    <span class="chip chip-ink">Research storytelling</span>
+  </div>
+
+  <!-- Philosophy -->
+  <div class="philosophy">
+    <div class="phil-label">Research philosophy</div>
+    <div class="phil-grid">
+      <div class="phil-item">
+        <div class="phil-head">Start with the decision</div>
+        <div class="phil-text">Every study I design begins with: what decision does this need to enable, and who is making it? The research design follows from that, not the other way around.</div>
+      </div>
+      <div class="phil-item">
+        <div class="phil-head">POV is not a section</div>
+        <div class="phil-text">A researcher's perspective should be embedded in the analysis: in how findings are framed, what is foregrounded, what the implication line says. It shows in the work, not in a callout box.</div>
+      </div>
+      <div class="phil-item">
+        <div class="phil-head">Methods follow questions</div>
+        <div class="phil-text">I pick the method the question needs, and I know when to combine them, when secondary is enough, and when to say the data is directional only.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOC ═══ -->
+<div class="toc-label">Work samples</div>
+<div class="toc">
+  <a class="toc-card" href="#s1">
+    <div class="toc-num">01</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--teal)"></span>Hispanic Linguistic Landscape</div>
+    <div class="toc-sub">Market intelligence · Cultural insight</div>
+  </a>
+  <a class="toc-card" href="#s2">
+    <div class="toc-num">02</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--blue)"></span>Microdrama Market Sizing</div>
+    <div class="toc-sub">US TAM · Industry landscape</div>
+  </a>
+  <a class="toc-card" href="#s3">
+    <div class="toc-num">03</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--purple)"></span>Samvaad FGD &amp; User Testing</div>
+    <div class="toc-sub">Qual moderation · Prototype testing</div>
+  </a>
+  <a class="toc-card" href="#s4">
+    <div class="toc-num">04</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--amber)"></span>Brand Health Tracker</div>
+    <div class="toc-sub">NPS · CSAT · Imagery · Funnel</div>
+  </a>
+  <a class="toc-card" href="#s5">
+    <div class="toc-num">05</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--coral)"></span>Concept Test FMCG</div>
+    <div class="toc-sub">Sequential monadic · Purchase intent</div>
+  </a>
+  <a class="toc-card" href="#s6">
+    <div class="toc-num">06</div>
+    <div class="toc-title"><span class="toc-dot" style="background:var(--ink-mid)"></span>Research in Brief</div>
+    <div class="toc-sub">Newsletter · Practitioner voice</div>
+  </a>
+</div>
+
+<!-- ═══ S1: HISPANIC ═══ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div>
+      <div class="section-num">01 · Market intelligence brief</div>
+      <div class="section-title">Hispanic Linguistic Landscape</div>
+      <div class="section-desc">How language, heritage, and cultural code-switching shape product resonance among US Hispanic consumers and what it means for content and commerce strategy.</div>
+    </div>
+    <span class="method-badge">Secondary + primary qual</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-label">At a glance</div>
+    <div class="summary-grid">
+      <div class="metric"><div class="metric-label">US Hispanic population</div><div class="metric-val">63M</div><div class="metric-sub">19% of total US pop</div></div>
+      <div class="metric"><div class="metric-label">Purchasing power</div><div class="metric-val">$2.8T</div><div class="metric-sub">Fastest growing segment</div></div>
+      <div class="metric"><div class="metric-label">Bilingual households</div><div class="metric-val">58%</div><div class="metric-sub">Active code-switchers</div></div>
+      <div class="metric"><div class="metric-label">Gen Z Hispanic</div><div class="metric-val">67%</div><div class="metric-sub">English-dominant, culturally bilingual</div></div>
+    </div>
+    <button class="expand-btn" onclick="tog('s1x',this)">Read the brief ↓</button>
+  </div>
+
+  <div class="expand-content" id="s1x">
+    <div class="ibox ibox-teal">
+      <div class="ibox-label" style="color:var(--teal)">Key insight</div>
+      <div class="ibox-name" style="color:var(--teal)">The Bilingual Brand Gap</div>
+      <div class="ibox-text" style="color:var(--teal)">Hispanic consumers do not want Spanish translation they want cultural fluency. Brands that treat Spanish as a language switch rather than a cultural signal are consistently rated as less authentic, regardless of execution quality.</div>
+      <div class="ibox-so" style="color:var(--teal)">→ Products need to reflect cultural context in imagery, reference points, and values, not just translated copy.</div>
+    </div>
+    <div class="two-col">
+      <div class="chart-wrap">
+        <div class="chart-title">Language preference by context (% preferring Spanish)</div>
+        <div class="bar-row"><span class="bar-label">At home</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:72%"></div></div><span class="bar-val">72%</span></div>
+        <div class="bar-row"><span class="bar-label">With friends</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:54%"></div></div><span class="bar-val">54%</span></div>
+        <div class="bar-row"><span class="bar-label">Shopping</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:48%"></div></div><span class="bar-val">48%</span></div>
+        <div class="bar-row"><span class="bar-label">Social media</span><div class="bar-track"><div class="bar-fill bf-ink" style="width:41%"></div></div><span class="bar-val">41%</span></div>
+        <div class="bar-row"><span class="bar-label">At work</span><div class="bar-track"><div class="bar-fill bf-ink" style="width:22%"></div></div><span class="bar-val">22%</span></div>
+        <p style="font-size:10px;color:var(--ink-ghost);margin-top:8px">Illustrative n=600</p>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Cultural identity drivers (top-box salience)</div>
+        <div class="bar-row"><span class="bar-label">Family traditions</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:84%"></div></div><span class="bar-val">84%</span></div>
+        <div class="bar-row"><span class="bar-label">Food &amp; cuisine</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:79%"></div></div><span class="bar-val">79%</span></div>
+        <div class="bar-row"><span class="bar-label">Music</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:68%"></div></div><span class="bar-val">68%</span></div>
+        <div class="bar-row"><span class="bar-label">Language</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:61%"></div></div><span class="bar-val">61%</span></div>
+        <div class="bar-row"><span class="bar-label">Visual style</span><div class="bar-track"><div class="bar-fill bf-ink" style="width:45%"></div></div><span class="bar-val">45%</span></div>
+        <p style="font-size:10px;color:var(--ink-ghost);margin-top:8px">Illustrative data</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Strategic implications by segment</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Segment</th><th>Language orientation</th><th>Brand signal needed</th><th>Content priority</th></tr>
+          <tr><td>Foreign-born (1st gen)</td><td>Spanish-dominant</td><td>Heritage authenticity</td><td>Spanish-first content</td></tr>
+          <tr><td>US-born (2nd gen)</td><td>Bilingual code-switcher</td><td>Cultural fluency, not translation</td><td>Spanglish-native, cultural cues</td></tr>
+          <tr><td>Gen Z Hispanic</td><td>English-dominant</td><td>Representation in imagery</td><td>English with cultural resonance</td></tr>
+          <tr><td>Mixed-heritage</td><td>Context-dependent</td><td>Inclusive identity framing</td><td>Pan-Latino, not country-specific</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ S2: MICRODRAMA ═══ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div>
+      <div class="section-num">02 · Industry landscape + TAM sizing</div>
+      <div class="section-title">Microdrama in the US: Market Sizing and Platform Opportunity</div>
+      <div class="section-desc">A bottom-up sizing of the short-form serialised video market in the US monetisation models, platform white space, and audience segmentation for a mobile-first entertainment format.</div>
+    </div>
+    <span class="method-badge">Secondary · TAM/SAM/SOM</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-label">Market snapshot · US only</div>
+    <div class="summary-grid">
+      <div class="metric"><div class="metric-label">US TAM (2025E)</div><div class="metric-val">$4.3B</div><div class="metric-sub">Short-form serialised video</div></div>
+      <div class="metric"><div class="metric-label">CAGR 2023–27</div><div class="metric-val">38%</div><div class="metric-sub">Mobile-first segment</div></div>
+      <div class="metric"><div class="metric-label">Avg session depth</div><div class="metric-val">6.2</div><div class="metric-sub">Episodes per sitting</div></div>
+      <div class="metric"><div class="metric-label">Core audience</div><div class="metric-val">18–44</div><div class="metric-sub">62% female skew</div></div>
+    </div>
+    <button class="expand-btn" onclick="tog('s2x',this)">Read the analysis ↓</button>
+  </div>
+
+  <div class="expand-content" id="s2x">
+    <div class="chart-wrap">
+      <div class="chart-title">US microdrama market revenue trajectory ($B) · 2022–2027E</div>
+      <div class="chart-container">
+        <canvas id="mktChart" role="img" aria-label="Bar chart of US microdrama revenue 2022 to 2027">Revenue: 2022 $0.8B, 2027E $10.2B</canvas>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:1rem">
+      <div class="ibox ibox-blue">
+        <div class="ibox-label" style="color:var(--blue)">Key insight</div>
+        <div class="ibox-name" style="color:var(--blue)">The Cliffhanger Economy</div>
+        <div class="ibox-text" style="color:var(--blue)">The episode-gate model converts at 2–3x the rate of subscription prompts because emotional investment is already sunk. Users are not buying content; they are buying resolution.</div>
+        <div class="ibox-so" style="color:var(--blue)">→ Platform strategy should centre on episode-depth optimisation, not reach.</div>
+      </div>
+      <div class="ibox ibox-teal">
+        <div class="ibox-label" style="color:var(--teal)">Competitive signal</div>
+        <div class="ibox-name" style="color:var(--teal)">White Space in Premium Tier</div>
+        <div class="ibox-text" style="color:var(--teal)">No incumbent competes on production quality plus cultural specificity a defensible moat scale players will be slow to copy.</div>
+        <div class="ibox-so" style="color:var(--teal)">→ Cultural niching is a first-mover advantage.</div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Competitive landscape</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Platform</th><th>Positioning</th><th>Monetisation</th><th>Cultural fit</th><th>Threat</th></tr>
+          <tr><td>ReelShort</td><td>Mass market, high volume</td><td>Episode unlock + coins</td><td>Low</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td>DramaBox</td><td>Romance/drama genre</td><td>Subscription + unlock</td><td>Low</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td>TikTok Series</td><td>Creator-led UGC</td><td>Creator fund + ads</td><td>Variable</td><td><span class="pill pill-red">High</span></td></tr>
+          <tr><td>YouTube Shorts</td><td>Discoverability engine</td><td>Ad-supported</td><td>Low</td><td><span class="pill pill-amber">Medium</span></td></tr>
+          <tr><td>Opportunity gap</td><td>Premium + culturally segmented</td><td>Hybrid</td><td>High</td><td><span class="pill pill-green">White space</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ S3: SAMVAAD ═══ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div>
+      <div class="section-num">03 · Qualitative research · FGD + prototype user testing</div>
+      <div class="section-title">Samvaad Focus Groups and Product Prototype Testing</div>
+      <div class="section-desc">A structured qualitative programme combining in-depth focus group discussions with live product prototype evaluations used to pressure-test concepts before quant validation and to uncover the emotional logic that surveys cannot reach.</div>
+    </div>
+    <span class="method-badge">Qual · FGD · User testing</span>
+  </div>
+
+  <div class="samvaad-header">
+    <span class="samvaad-badge">Samvaad</span>
+    <div>
+      <div class="samvaad-title">What is Samvaad?</div>
+      <div class="samvaad-sub">Samvaad (Sanskrit: conversation, dialogue) is a bespoke qualitative framework integrating moderation with structured observation capturing both what participants say and what they do when interacting with a product in real time. Designed for early-stage concept validation and UX friction diagnosis.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-label">Programme overview</div>
+    <div class="summary-grid">
+      <div class="metric"><div class="metric-label">Study type</div><div class="metric-val" style="font-size:1.1rem;line-height:1.4">FGD + UT</div><div class="metric-sub">Focus groups + user testing</div></div>
+      <div class="metric"><div class="metric-label">Typical groups</div><div class="metric-val">6–8</div><div class="metric-sub">Per study wave</div></div>
+      <div class="metric"><div class="metric-label">Group size</div><div class="metric-val">6–8</div><div class="metric-sub">Participants per group</div></div>
+      <div class="metric"><div class="metric-label">Prototype fidelity</div><div class="metric-val" style="font-size:1.1rem;line-height:1.4">Lo to Hi</div><div class="metric-sub">Paper through interactive</div></div>
+    </div>
+    <button class="expand-btn" onclick="tog('s3x',this)">Read the methodology ↓</button>
+  </div>
+
+  <div class="expand-content" id="s3x">
+    <div class="two-col">
+      <div class="chart-wrap">
+        <div class="chart-title">Session structure standard 100-min Samvaad session</div>
+        <div class="bar-row"><span class="bar-label" style="width:130px">Warm-up &amp; rapport</span><div class="bar-track"><div class="bar-fill bf-purple" style="width:15%"></div></div><span class="bar-val">15 min</span></div>
+        <div class="bar-row"><span class="bar-label" style="width:130px">Category exploration</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:20%"></div></div><span class="bar-val">20 min</span></div>
+        <div class="bar-row"><span class="bar-label" style="width:130px">Prototype exposure</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:30%"></div></div><span class="bar-val">30 min</span></div>
+        <div class="bar-row"><span class="bar-label" style="width:130px">Task observation</span><div class="bar-track"><div class="bar-fill bf-amber" style="width:25%"></div></div><span class="bar-val">25 min</span></div>
+        <div class="bar-row"><span class="bar-label" style="width:130px">Debrief &amp; laddering</span><div class="bar-track"><div class="bar-fill bf-coral" style="width:10%"></div></div><span class="bar-val">10 min</span></div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Observation framework</div>
+        <div class="obs-grid">
+          <div class="obs-card" style="background:var(--purple-light);border-color:rgba(91,63,160,0.15)">
+            <div class="obs-head" style="color:var(--purple)">Say</div>
+            <div class="obs-body" style="color:var(--purple)">Verbal reactions, language choices, spontaneous associations, hedging patterns</div>
+          </div>
+          <div class="obs-card" style="background:var(--teal-light);border-color:rgba(29,122,107,0.15)">
+            <div class="obs-head" style="color:var(--teal)">Do</div>
+            <div class="obs-body" style="color:var(--teal)">Navigation paths, hesitation points, task completion, error recovery</div>
+          </div>
+          <div class="obs-card" style="background:var(--blue-light);border-color:rgba(43,94,167,0.15)">
+            <div class="obs-head" style="color:var(--blue)">Feel</div>
+            <div class="obs-body" style="color:var(--blue)">Non-verbal cues, emotional response, engagement vs disengagement signals</div>
+          </div>
+          <div class="obs-card" style="background:var(--amber-light);border-color:rgba(181,99,26,0.15)">
+            <div class="obs-head" style="color:var(--amber)">Expect</div>
+            <div class="obs-body" style="color:var(--amber)">Mental model gaps where reality diverges from what users anticipated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ibox ibox-purple">
+      <div class="ibox-label" style="color:var(--purple)">Case example iOS feature prototype test</div>
+      <div class="ibox-name" style="color:var(--purple)">The Feature Was Visible. The Value Was Not.</div>
+      <div class="ibox-text" style="color:var(--purple)">In a prototype evaluation for a new personalisation feature, all eight participants in Group 3 completed the task but seven described it as "just settings." The feature was technically discoverable but conceptually invisible. Participants lacked the mental model to attach value to what they had just done.</div>
+      <div class="ibox-so" style="color:var(--purple)">→ Recommendation: introduce a contextual micro-nudge at first use, not a static onboarding screen. This finding redirected the UX roadmap before quant concept testing began.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">Deliverable types from Samvaad</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Deliverable</th><th>Audience</th><th>Format</th><th>Turnaround</th></tr>
+          <tr><td>Topline debrief</td><td>Product lead / design</td><td>2-page written + call</td><td>48 hrs post fieldwork</td></tr>
+          <tr><td>Verbatim highlight reel</td><td>Stakeholders</td><td>Annotated transcript clips</td><td>72 hrs</td></tr>
+          <tr><td>Full qual report</td><td>Research + strategy</td><td>Deck with thematic synthesis</td><td>7–10 days</td></tr>
+          <tr><td>Design input brief</td><td>UX / design team</td><td>Structured friction map</td><td>5 days</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ S4: BRAND TRACKER ═══ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div>
+      <div class="section-num">04 · Brand tracker · Wave 2 of 4 · FMCG category</div>
+      <div class="section-title">Brand Health Monitor Illustrative FMCG Tracker</div>
+      <div class="section-desc">Quarterly wave-on-wave tracking covering NPS, satisfaction, brand imagery, and funnel metrics for three brands in a packaged food category. Data illustrative; methodology mirrors real programme design.</div>
+    </div>
+    <span class="method-badge">Quant · n=500/wave · Online panel</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-label">Wave 2 headline metrics Brand Alpha</div>
+    <div class="summary-grid">
+      <div class="metric"><div class="metric-label">NPS</div><div class="metric-val">+42 <span class="up">↑6</span></div><div class="metric-sub">vs W1: +36</div></div>
+      <div class="metric"><div class="metric-label">T2B satisfaction</div><div class="metric-val">74%</div><div class="metric-sub">+5pp vs W1</div></div>
+      <div class="metric"><div class="metric-label">Unaided awareness</div><div class="metric-val">38%</div><div class="metric-sub">Flat vs W1</div></div>
+      <div class="metric"><div class="metric-label">Purchase intent</div><div class="metric-val">61%</div><div class="metric-sub">Among aware; +8pp</div></div>
+    </div>
+    <button class="expand-btn" onclick="tog('s4x',this)">Expand full tracker ↓</button>
+  </div>
+
+  <div class="expand-content" id="s4x">
+    <div class="two-col">
+      <div class="chart-wrap">
+        <div class="chart-title">NPS wave-on-wave all three brands</div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Brand Alpha</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Brand Beta</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>Brand Gamma</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="npsChart" role="img" aria-label="NPS line chart three brands">Brand Alpha W1 36, W2 42. Beta W1 28, W2 26. Gamma W1 18, W2 22.</canvas>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title">Brand Alpha purchase funnel (W2)</div>
+        <div class="bar-row"><span class="bar-label">Total awareness</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:82%"></div></div><span class="bar-val">82%</span></div>
+        <div class="bar-row"><span class="bar-label">Unaided aware</span><div class="bar-track"><div class="bar-fill bf-teal" style="width:38%"></div></div><span class="bar-val">38%</span></div>
+        <div class="bar-row"><span class="bar-label">Ever tried</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:54%"></div></div><span class="bar-val">54%</span></div>
+        <div class="bar-row"><span class="bar-label">Past 3m purchase</span><div class="bar-track"><div class="bar-fill bf-blue" style="width:34%"></div></div><span class="bar-val">34%</span></div>
+        <div class="bar-row"><span class="bar-label">Repeat purchaser</span><div class="bar-track"><div class="bar-fill bf-ink" style="width:22%"></div></div><span class="bar-val">22%</span></div>
+        <p style="font-size:10px;color:var(--ink-ghost);margin-top:8px">Illustrative n=500</p>
+      </div>
+    </div>
+
+    <div class="ibox ibox-amber">
+      <div class="ibox-label" style="color:var(--amber)">Tracker insight W2</div>
+      <div class="ibox-name" style="color:var(--amber)">The Trust Premium Without the Premium Signal</div>
+      <div class="ibox-text" style="color:var(--amber)">Brand Alpha leads on trustworthy and quality but underperforms on premium feel and innovation. Consumers believe in the brand's reliability they just do not see it as aspirational. This is a quality-credibility trap: strong enough to retain, not strong enough to grow.</div>
+      <div class="ibox-so" style="color:var(--amber)">→ Shift messaging from functional reassurance to aspiration. Packaging and innovation communication are the shortest path to closing the premium gap.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-label">Satisfaction driver analysis</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Driver</th><th>Correlation with Sat.</th><th>Brand Alpha score</th><th>Priority</th></tr>
+          <tr><td>Product quality</td><td>0.71</td><td>74%</td><td><span class="pill pill-green">Maintain</span></td></tr>
+          <tr><td>Value for money</td><td>0.64</td><td>61%</td><td><span class="pill pill-amber">Improve</span></td></tr>
+          <tr><td>Pack convenience</td><td>0.58</td><td>53%</td><td><span class="pill pill-amber">Improve</span></td></tr>
+          <tr><td>Brand trust</td><td>0.55</td><td>76%</td><td><span class="pill pill-green">Maintain</span></td></tr>
+          <tr><td>Eco credentials</td><td>0.41</td><td>28%</td><td><span class="pill pill-blue">Monitor</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ S5: CONCEPT TEST ═══ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div>
+      <div class="section-num">05 · Concept test · Sequential monadic design</div>
+      <div class="section-title">New Product Concept Test Illustrative FMCG Case</div>
+      <div class="section-desc">Sequential monadic evaluation of three new product variants appeal, purchase intent, message communication, uniqueness diagnostics, and open-end thematic analysis. Methodology drawn from real General Mills concept testing experience.</div>
+    </div>
+    <span class="method-badge">Quant · n=300/cell · Online</span>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-label">Purchase intent (top-2-box) vs category norm</div>
+    <div class="summary-grid">
+      <div class="metric"><div class="metric-label">Concept A Indulgent</div><div class="metric-val">68%</div><div class="metric-sub">Above norm (62%)</div></div>
+      <div class="metric"><div class="metric-label">Concept B Healthy+</div><div class="metric-val">54%</div><div class="metric-sub">At norm</div></div>
+      <div class="metric"><div class="metric-label">Concept C Convenient</div><div class="metric-val">71%</div><div class="metric-sub">Highest; +9pp above norm</div></div>
+      <div class="metric"><div class="metric-label">Category norm</div><div class="metric-val">62%</div><div class="metric-sub">Internal benchmark</div></div>
+    </div>
+    <button class="expand-btn" onclick="tog('s5x',this)">Expand diagnostics ↓</button>
+  </div>
+
+  <div class="expand-content" id="s5x">
+    <div class="chart-wrap">
+      <div class="chart-title">Concept diagnostic scores all three concepts (top-2-box %)</div>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--teal)"></span>Concept A</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Concept B</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>Concept C</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="conceptChart" role="img" aria-label="Radar chart comparing three concepts">Concept C leads on purchase intent and believability.</canvas>
+      </div>
+    </div>
+    <div class="ibox ibox-coral">
+      <div class="ibox-label" style="color:var(--coral)">Concept recommendation</div>
+      <div class="ibox-name" style="color:var(--coral)">Concept C Has the Signal, But Concept A Has the Story</div>
+      <div class="ibox-text" style="color:var(--coral)">Concept C leads on purchase intent (+9pp above norm) through convenience clarity. Concept A underperforms on uniqueness but open-ends are full of "I'd treat myself" language strong gifting and impulse potential. Concept B needs brand credibility work before its health claims land believably.</div>
+      <div class="ibox-so" style="color:var(--coral)">→ Concept C for primary launch. Concept A as seasonal/limited SKU. Concept B needs a sub-brand or co-branding approach before market entry.</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Open-end theme summary Concept A</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Theme</th><th>% mentions</th><th>Valence</th></tr>
+          <tr><td>"Would treat myself / indulge"</td><td>34%</td><td><span class="pill pill-green">Positive</span></td></tr>
+          <tr><td>"Looks premium / gift-worthy"</td><td>28%</td><td><span class="pill pill-green">Positive</span></td></tr>
+          <tr><td>"Expensive for what it is"</td><td>22%</td><td><span class="pill pill-red">Negative</span></td></tr>
+          <tr><td>"Not sure it's different from existing"</td><td>18%</td><td><span class="pill pill-amber">Mixed</span></td></tr>
+          <tr><td>"Would recommend to friends"</td><td>16%</td><td><span class="pill pill-green">Positive</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ S6: NEWSLETTER ═══ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div>
+      <div class="section-num">06 · Research in Brief · Newsletter · Practitioner voice</div>
+      <div class="section-title">What brand trackers don't tell you</div>
+      <div class="section-desc">A practitioner-facing perspective on methodological blind spots in standard brand health tracking and what researchers can do about it.</div>
+    </div>
+    <span class="method-badge">Editorial · Thought leadership</span>
+  </div>
+
+  <div class="nl-card">
+    <div class="nl-eyebrow">Research in Brief · Vol. 4</div>
+    <div class="nl-headline">Your brand tracker is probably lying to you about sample shifts</div>
+    <div class="nl-body">Most brand tracker programmes report wave-on-wave changes as if the sample were constant. It rarely is. When your female respondent share drops from 52% to 44% between waves, a six-point swing in brand warmth might be almost entirely compositional, not a real attitude shift at all.</div>
+    <div class="nl-divider"></div>
+    <div class="nl-body">The standard fix is post-hoc weighting, but that only solves for demographics you track. What about channel mix drift? Panel fatigue? Seasonal employment patterns among your target audience? A tracker that does not audit its own sample composition each wave is not measuring your brand; it is measuring the panel.</div>
+    <div class="nl-divider"></div>
+    <div class="nl-body" style="font-weight:500;color:var(--ink);margin-bottom:0.5rem">Three things every tracker should report alongside the topline:</div>
+    <div class="nl-body">
+      1. Sample composition delta demographics, channel, recency of purchase<br>
+      2. Survey fatigue indicator time-on-survey and straight-lining rate by wave<br>
+      3. Confidence interval at segment level, not just total sample
+    </div>
+    <div class="nl-divider"></div>
+    <div class="nl-quote">"A finding that cannot survive a composition check is not a finding. It is a hypothesis waiting for better data."</div>
+    <div class="nl-stat-row">
+      <div><div class="nl-stat-num">4</div><div class="nl-stat-lab">editions</div></div>
+      <div><div class="nl-stat-num">~800</div><div class="nl-stat-lab">practitioners</div></div>
+      <div><div class="nl-stat-num">62%</div><div class="nl-stat-lab">open rate</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.wrap -->
+
+<script>
+function tog(id, btn) {
+  var el = document.getElementById(id);
+  var open = el.classList.contains('open');
+  el.classList.toggle('open');
+  btn.textContent = btn.textContent.replace(open ? '↑' : '↓', open ? '↓' : '↑');
+  if (!open) setTimeout(initCharts, 80);
+}
+
+var inited = false;
+function initCharts() {
+  if (inited) return;
+  inited = true;
+
+  var gc = 'rgba(28,26,22,0.06)';
+  var tc = '#9B9487';
+
+  new Chart(document.getElementById('mktChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2022','2023','2024','2025E','2026E','2027E'],
+      datasets: [{
+        data: [0.8, 1.4, 2.3, 4.3, 6.8, 10.2],
+        backgroundColor: ['#D4EDE8','#9FD6CE','#4FA394','#2B8A7C','#1D7A6B','#155A4F'],
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: gc }, ticks: { color: tc, font: { size: 11 } }, beginAtZero: true },
+        x: { grid: { display: false }, ticks: { color: tc, font: { size: 11 } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('npsChart'), {
+    type: 'line',
+    data: {
+      labels: ['W1','W2','W3 proj'],
+      datasets: [
+        { label: 'Brand Alpha', data: [36,42,45], borderColor: '#1D7A6B', backgroundColor: 'rgba(29,122,107,0.07)', tension: 0.4, pointRadius: 5, pointBackgroundColor: '#1D7A6B' },
+        { label: 'Brand Beta',  data: [28,26,27], borderColor: '#2B5EA7', backgroundColor: 'rgba(43,94,167,0.07)',  tension: 0.4, pointRadius: 5, pointBackgroundColor: '#2B5EA7' },
+        { label: 'Brand Gamma', data: [18,22,24], borderColor: '#C04A2E', backgroundColor: 'rgba(192,74,46,0.07)',  tension: 0.4, pointRadius: 5, pointBackgroundColor: '#C04A2E' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: gc }, ticks: { color: tc, font: { size: 11 } } },
+        x: { grid: { display: false }, ticks: { color: tc, font: { size: 11 } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('conceptChart'), {
+    type: 'radar',
+    data: {
+      labels: ['Purchase intent','Overall appeal','Uniqueness','Believability','Value/price','Message clarity'],
+      datasets: [
+        { label: 'Concept A', data: [68,72,44,66,54,70], borderColor: '#1D7A6B', backgroundColor: 'rgba(29,122,107,0.08)', pointRadius: 3, pointBackgroundColor: '#1D7A6B' },
+        { label: 'Concept B', data: [54,60,58,48,62,65], borderColor: '#2B5EA7', backgroundColor: 'rgba(43,94,167,0.08)',  pointRadius: 3, pointBackgroundColor: '#2B5EA7' },
+        { label: 'Concept C', data: [71,68,62,72,66,78], borderColor: '#C04A2E', backgroundColor: 'rgba(192,74,46,0.08)',  pointRadius: 3, pointBackgroundColor: '#C04A2E' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { r: { grid: { color: gc }, ticks: { display: false }, pointLabels: { font: { size: 10 }, color: tc } } }
+    }
+  });
+}
+</script>
+</body>
+</html>
